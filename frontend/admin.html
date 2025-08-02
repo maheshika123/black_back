@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Ceylon Black Taxi</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .container { border: 1px solid #ccc; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+    h2 { margin-top: 0; }
+    input, select, button { display: block; margin-bottom: 10px; }
+    pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Add City</h2>
+    <form id="addCityForm">
+      <input type="text" id="cityName" placeholder="City Name" required>
+      <button type="submit">Add City</button>
+    </form>
+    <pre id="addCityResponse"></pre>
+  </div>
+
+  <div class="container">
+    <h2>Add Sub Area</h2>
+    <form id="addSubAreaForm">
+      <select id="cityIdForSubArea" required></select>
+      <input type="text" id="subAreaName" placeholder="Sub Area Name" required>
+      <button type="submit">Add Sub Area</button>
+    </form>
+    <pre id="addSubAreaResponse"></pre>
+  </div>
+
+  <div class="container">
+    <h2>Add Vehicle Category</h2>
+    <form id="addVehicleCategoryForm">
+      <input type="text" id="vehicleCategoryName" placeholder="Category Name" required>
+      <button type="submit">Add Vehicle Category</button>
+    </form>
+    <pre id="addVehicleCategoryResponse"></pre>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

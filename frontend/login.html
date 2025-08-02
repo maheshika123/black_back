@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .container { border: 1px solid #ccc; padding: 20px; border-radius: 5px; max-width: 400px; margin: auto; }
+    h2 { text-align: center; }
+    input { display: block; width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; }
+    pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <pre id="loginResponse"></pre>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    const loginForm = document.getElementById('loginForm');
+    const loginResponse = document.getElementById('loginResponse');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch(`${API_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+      loginResponse.textContent = JSON.stringify(data, null, 2);
+
+      if (res.ok && data.token) {
+        localStorage.setItem('token', data.token);
+        const userRes = await fetch(`${API_URL}/auth/me`, { headers: { 'x-auth-token': data.token } });
+        const user = await userRes.json();
+
+        if (user.isAdmin) {
+          window.location.href = 'adminDashboard.html';
+        } else if (user.role === 'hotel') {
+          window.location.href = 'hotelDashboard.html';
+        } else if (user.role === 'broker') {
+          window.location.href = 'brokerDashboard.html';
+        } else if (user.role === 'ride') {
+          window.location.href = 'riderDashboard.html';
+        } else {
+          alert('Login successful!'); // Fallback for other roles or if role is not defined
+        }
+      }
+    });
+  </script>
+</body>
+</html>

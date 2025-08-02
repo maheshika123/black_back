@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceylon Black Taxi - Registration</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .container { border: 1px solid #ccc; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+    h2 { margin-top: 0; }
+    input, select, button { display: block; margin-bottom: 10px; }
+    #vehiclesContainer .vehicle { border: 1px solid #eee; padding: 10px; margin-bottom: 10px; }
+    pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <select id="role" required>
+        <option value="">Select Role...</option>
+        <option value="hotel">Hotel</option>
+        <option value="broker">Broker</option>
+        <option value="ride">Rider</option>
+      </select>
+
+      <div id="hotelBrokerFields">
+        <input type="text" id="hotelName" placeholder="Hotel Name">
+      </div>
+
+      <input type="text" id="fullName" placeholder="Full Name" required><br>
+      <input type="text" id="address" placeholder="Address" required><br>
+      <select id="city" required></select><br>
+      <select id="subArea" required></select><br>
+      <input type="text" id="phone" placeholder="Phone" required><br>
+      <input type="text" id="secondaryPhone" placeholder="Secondary Phone"><br>
+      <input type="text" id="username" placeholder="Username" required><br>
+      <input type="email" id="email" placeholder="Email" required><br>
+      <input type="password" id="password" placeholder="Password" required><br>
+
+      <div id="riderFields" style="display: none;">
+        <h3>Vehicles</h3>
+        <div id="vehiclesContainer"></div>
+        <button type="button" id="addVehicleBtn">Add Vehicle</button>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+    <pre id="registerResponse"></pre>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
